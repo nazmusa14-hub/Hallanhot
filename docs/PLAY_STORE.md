@@ -1,6 +1,6 @@
 # Publishing Hallan Hot Manager on Google Play
 
-Updated to match Hallan Hot Manager **v7.0** (`minSdk` **23** / `compileSdk` & `targetSdk` **35**).
+Updated to match Hallan Hot Manager **v7.0** (`minSdk` **24** / `compileSdk` & `targetSdk` **35**).
 Google's policies evolve — verify each requirement inside Play Console before submitting.
 
 ## 1. Before you upload
