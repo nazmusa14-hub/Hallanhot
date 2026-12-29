@@ -135,4 +135,5 @@ dependencies {
     implementation("com.google.mlkit:image-labeling:17.0.9")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
 }
