@@ -776,7 +776,7 @@ object LocationSceneRenderer {
                 drawAtmosphereHaze(cv, fw, fh, 0.66f, 0x88F8FAFC.toInt())
             }
             21 -> { // Sakura Mist
-                drawSunBloom(cv, fw * 0.32f, fh * 0.28f, max(fw, fh) * 0.55f, 0x66FFF0F5)
+                drawSunBloom(cv, fw * 0.32f, fh * 0.28f, max(fw, fh) * 0.55f, 0x66FFF0F5.toInt())
                 drawBokehField(cv, fw, fh, rnd, 44, intArrayOf(0xFFF8BBD0.toInt(), 0xFFF48FB1.toInt(), 0xFFFFFFFF.toInt(), 0xFFFFE0B2.toInt()), 0.08f, 0.72f)
             }
             22 -> { // NYC Sunset
@@ -791,8 +791,8 @@ object LocationSceneRenderer {
             24 -> drawStudioPaper(cv, fw, fh, rnd, 0xFFFFFFFF.toInt(), 0xFFF1F5F9.toInt(), 0xFFCBD5E1.toInt())
             25 -> drawStudioPaper(cv, fw, fh, rnd, 0xFFF8FAFC.toInt(), 0xFFE2E8F0.toInt(), 0xFF94A3B8.toInt())
             26 -> { // Golden Meadow
-                drawSunBloom(cv, fw * 0.55f, fh * 0.40f, max(fw, fh) * 0.65f, 0x88FFE082)
-                drawLightShafts(cv, fw, fh, rnd, intArrayOf(0x44FFD54F, 0x33FFAB40))
+                drawSunBloom(cv, fw * 0.55f, fh * 0.40f, max(fw, fh) * 0.65f, 0x88FFE082.toInt())
+                drawLightShafts(cv, fw, fh, rnd, intArrayOf(0x44FFD54F.toInt(), 0x33FFAB40.toInt()))
                 drawBokehField(cv, fw, fh, rnd, 34, intArrayOf(0xFFFFE082.toInt(), 0xFFFFCA28.toInt(), 0xFFFFAB91.toInt()), 0.28f, 0.86f)
             }
             27 -> { // Venice Canal

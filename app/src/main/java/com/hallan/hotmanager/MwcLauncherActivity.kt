@@ -41,6 +41,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 class MwcLauncherActivity : Activity() {
+    private val context get() = this
 
     private lateinit var rootFrame: FrameLayout
     private lateinit var wallpaperView: LiquidWallpaperView

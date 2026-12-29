@@ -17,6 +17,7 @@ import java.security.SecureRandom
 import java.security.cert.X509Certificate
 import java.util.Collections
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicReference
 import javax.net.ssl.SNIHostName
 import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLParameters
@@ -325,8 +326,7 @@ class MwcUdpTunnel(private val vpn: VpnService) {
         upstreamSocket = upstream
         running = true
 
-        @Volatile var lastClientAddr: InetAddress? = null
-        @Volatile var lastClientPort = 0
+        val lastClient = AtomicReference<Pair<InetAddress, Int>?>(null)
 
         MwcVpnEngine.addLog("UDP Tunnel", "INFO", "UDP relay 127.0.0.1:$localPort <-> $host:$remotePort active")
 
@@ -336,8 +336,7 @@ class MwcUdpTunnel(private val vpn: VpnService) {
                 try {
                     val pkt = DatagramPacket(buf, buf.size)
                     local.receive(pkt)
-                    lastClientAddr = pkt.address
-                    lastClientPort = pkt.port
+                    lastClient.set(pkt.address to pkt.port)
                     val fwd = DatagramPacket(pkt.data, pkt.length, remoteAddr, remotePort)
                     upstream.send(fwd)
                     MwcVpnEngine.bytesOut.addAndGet(pkt.length.toLong())
@@ -353,10 +352,9 @@ class MwcUdpTunnel(private val vpn: VpnService) {
                 try {
                     val pkt = DatagramPacket(buf, buf.size)
                     upstream.receive(pkt)
-                    val ca = lastClientAddr
-                    val cp = lastClientPort
-                    if (ca != null && cp > 0) {
-                        local.send(DatagramPacket(pkt.data, pkt.length, ca, cp))
+                    val client = lastClient.get()
+                    if (client != null) {
+                        local.send(DatagramPacket(pkt.data, pkt.length, client.first, client.second))
                         MwcVpnEngine.bytesIn.addAndGet(pkt.length.toLong())
                     }
                 } catch (_: Exception) {
@@ -382,7 +380,7 @@ class MwcUdpTunnel(private val vpn: VpnService) {
                 byteArrayOf(
                     0x12, 0x34, 0x01, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                     0x01, 'a'.code.toByte(), 0x0c,
-                    'r'.code.toByte(), 'o'.code.toByte(), 'o'.code.toByte(), 't'.code.toByte(), '-',
+                    'r'.code.toByte(), 'o'.code.toByte(), 'o'.code.toByte(), 't'.code.toByte(), '-'.code.toByte(),
                     's'.code.toByte(), 'e'.code.toByte(), 'r'.code.toByte(), 'v'.code.toByte(), 'e'.code.toByte(),
                     'r'.code.toByte(), 's'.code.toByte(), 0x03,
                     'n'.code.toByte(), 'e'.code.toByte(), 't'.code.toByte(), 0x00,

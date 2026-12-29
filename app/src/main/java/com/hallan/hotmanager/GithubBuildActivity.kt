@@ -18,6 +18,8 @@ import java.net.URL
 import java.util.zip.ZipInputStream
 
 class GithubBuildActivity : BaseActivity() {
+    private val context get() = this
+
     private lateinit var statusTv: TextView
     private lateinit var logTv: TextView
 

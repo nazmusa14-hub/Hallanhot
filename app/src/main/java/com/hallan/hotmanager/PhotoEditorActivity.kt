@@ -747,6 +747,8 @@ class PhotoEditorCanvas(c: Context) : View(c) {
 }
 
 class PhotoEditorActivity : BaseActivity() {
+    private val context get() = this
+
     private lateinit var path: String
     private lateinit var canvas: PhotoEditorCanvas
     private lateinit var tabBar: LinearLayout
@@ -1605,7 +1607,7 @@ class PhotoEditorActivity : BaseActivity() {
                 val rail = LinearLayout(this)
                 params.forEach { p ->
                     val on = p.key == activeAdjustKey
-                    val safeIc = if (Icons.paths.containsKey(p.icon)) p.icon else "sliders"
+                    val safeIc = if (Icons.data.containsKey(p.icon)) p.icon else "sliders"
                     val tile = LinearLayout(this).apply {
                         orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
                         background = U.round(context, if (on) t.accent else t.bg, 11)

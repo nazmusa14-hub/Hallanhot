@@ -17,6 +17,9 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.graphics.ColorUtils
 
+val Context.context: Context
+    get() = this
+
 object U {
     val TEXT = setOf("txt","md","markdown","log","json","jsonc","xml","csv","html","htm","css","scss","sass","less",
         "js","jsx","mjs","cjs","ts","tsx","java","kt","kts","c","cpp","cc","cxx","h","hpp","hh","cs",
@@ -29,11 +32,15 @@ object U {
     val IMAGE = setOf("jpg","jpeg","png","gif","webp","bmp","heic")
 
     fun prefs(c: Context) = c.getSharedPreferences("hhm", 0)
+    fun prefs(view: View) = prefs(view.context)
     fun ext(n: String) = n.substringAfterLast('.', "").lowercase()
     fun dp(c: Context, v: Int) = (v * c.resources.displayMetrics.density).toInt()
+    fun dp(view: View, v: Int) = dp(view.context, v)
     fun fDp(c: Context, v: Int, minDp: Int = 1) = dp(c, (v * UiScale.folderScale).toInt().coerceAtLeast(minDp))
+    fun fDp(view: View, v: Int, minDp: Int = 1) = fDp(view.context, v, minDp)
     fun fRaw(v: Int, minDp: Int = 1) = (v * UiScale.folderScale).toInt().coerceAtLeast(minDp)
     fun tDp(c: Context, v: Int, minDp: Int = 1) = dp(c, (v * UiScale.textScale).toInt().coerceAtLeast(minDp))
+    fun tDp(view: View, v: Int, minDp: Int = 1) = tDp(view.context, v, minDp)
 
     fun size(b: Long): String {
         if (b < 1024) return "$b B"
@@ -58,6 +65,7 @@ object U {
     }
 
     fun round(c: Context, color: Int, r: Int = 16) = GradientDrawable().apply { cornerRadius = dp(c, r).toFloat(); setColor(color) }
+    fun round(view: View, color: Int, r: Int = 16) = round(view.context, color, r)
 
     /** Surface card drawable with a subtle hairline perimeter for crisp elevation contrast. */
     fun cardBg(c: Context, color: Int = Th.cur.surface, r: Int = 16): GradientDrawable {
@@ -68,12 +76,15 @@ object U {
             setStroke(1, strokeCol)
         }
     }
+    fun cardBg(view: View, color: Int = Th.cur.surface, r: Int = 16) = cardBg(view.context, color, r)
 
     fun text(c: Context, s: String, size: Float = 15f, color: Int = Th.cur.text) = TextView(c).apply {
         text = s; textSize = size; setTextColor(color)
         setLineSpacing(dp(c, 2).toFloat(), 1.05f)
         Fonts.apply(this)
     }
+    fun text(view: View, s: String, size: Float = 15f, color: Int = Th.cur.text) =
+        text(view.context, s, size, color)
 
     fun eyebrow(c: Context, s: String, color: Int = Th.cur.accent) = TextView(c).apply {
         text = s.uppercase()
@@ -84,6 +95,7 @@ object U {
         letterSpacing = 0.08f
         includeFontPadding = false
     }
+    fun eyebrow(view: View, s: String, color: Int = Th.cur.accent) = eyebrow(view.context, s, color)
 
     fun button(c: Context, label: String, onClick: () -> Unit) = TextView(c).apply {
         text = label; textSize = 14f; setTextColor(Color.WHITE); gravity = Gravity.CENTER; contentDescription = label; isClickable = true; isFocusable = true
@@ -93,22 +105,27 @@ object U {
         background = ripple(c, round(c, Th.cur.accent, 14), 0x55FFFFFF)
         setOnClickListener { onClick() }; Anim.press(this, 0.96f)
     }
+    fun button(view: View, label: String, onClick: () -> Unit) = button(view.context, label, onClick)
 
     fun tile(c: Context, label: String) = TextView(c).apply {
         text = label; textSize = 14f; gravity = Gravity.CENTER; setTextColor(Th.cur.text); contentDescription = label; Fonts.apply(this)
         setPadding(dp(c, 6), dp(c, 20), dp(c, 6), dp(c, 20)); background = ripple(c, cardBg(c, Th.cur.surface), (Th.cur.accent and 0xFFFFFF) or 0x33000000)
     }
+    fun tile(view: View, label: String) = tile(view.context, label)
 
     /** Rounded gradient background used behind white icons (file types, home tiles, contact rows). */
     fun tileBg(c: Context, color: Int, r: Int = 12): GradientDrawable =
         GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(ColorUtils.blendARGB(color, Color.WHITE, 0.22f), ColorUtils.blendARGB(color, Color.BLACK, 0.18f)))
             .apply { cornerRadius = dp(c, r).toFloat() }
+    fun tileBg(view: View, color: Int, r: Int = 12) = tileBg(view.context, color, r)
 
     /** A gradient tile holding a white vector icon. */
     fun iconTile(c: Context, icon: String, color: Int, sizeDp: Int, radius: Int = 12): View = FrameLayout(c).apply {
         background = tileBg(c, color, radius)
         addView(Icons.IconView(c, icon, Color.WHITE), FrameLayout.LayoutParams(dp(c, sizeDp * 58 / 100), dp(c, sizeDp * 58 / 100), Gravity.CENTER))
     }
+    fun iconTile(view: View, icon: String, color: Int, sizeDp: Int, radius: Int = 12) =
+        iconTile(view.context, icon, color, sizeDp, radius)
 
     fun fileIcon(name: String, dir: Boolean): String {
         if (dir) return "folder"
@@ -123,6 +140,7 @@ object U {
     /** Wraps [base] in a touch ripple of [color] so taps give visible feedback. */
     fun ripple(c: Context, base: Drawable?, color: Int): Drawable =
         RippleDrawable(ColorStateList.valueOf(color), base, if (base == null) ColorDrawable(Color.WHITE) else null)
+    fun ripple(view: View, base: Drawable?, color: Int) = ripple(view.context, base, color)
 
     /** Round, rippling icon button used in the top bars. */
     fun iconButton(c: Context, name: String, desc: String, tint: Int = Color.WHITE, bg: Int = 0x26FFFFFF, rip: Int = 0x66FFFFFF, onClick: () -> Unit): View =
@@ -135,6 +153,15 @@ object U {
             setOnLongClickListener { android.widget.Toast.makeText(c, desc, android.widget.Toast.LENGTH_SHORT).show(); true }
             Anim.press(this, 0.86f)
         }
+    fun iconButton(
+        view: View,
+        name: String,
+        desc: String,
+        tint: Int = Color.WHITE,
+        bg: Int = 0x26FFFFFF,
+        rip: Int = 0x66FFFFFF,
+        onClick: () -> Unit
+    ) = iconButton(view.context, name, desc, tint, bg, rip, onClick)
 
     fun bar(c: Context, title: String, actions: List<Pair<String, () -> Unit>>): LinearLayout = LinearLayout(c).apply {
         val t = Th.cur
@@ -158,6 +185,8 @@ object U {
                     setOnClickListener { fn() }
                 }, LinearLayout.LayoutParams(dp(c, 40), dp(c, 40)).apply { leftMargin = dp(c, 6) })
             }
+            fun bar(view: View, title: String, actions: List<Pair<String, () -> Unit>>) =
+                bar(view.context, title, actions)
         }
     }
 }

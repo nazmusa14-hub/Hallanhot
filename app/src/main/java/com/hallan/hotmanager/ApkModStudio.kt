@@ -247,7 +247,7 @@ object ApkModStudio {
         val escaped = xmlEscapeAttr(rawValue)
         val rx = Regex("""\bandroid:$attrName\s*=\s*"[^"]*"""")
         return if (rx.containsMatchIn(tag)) {
-            rx.replaceFirst(tag) { "android:$attrName=\"$escaped\"" }
+            rx.replaceFirst(tag, "android:$attrName=\"$escaped\"")
         } else {
             val closeIdx = if (tag.endsWith("/>")) tag.length - 2 else tag.length - 1
             tag.substring(0, closeIdx) + " android:$attrName=\"$escaped\"" + tag.substring(closeIdx)

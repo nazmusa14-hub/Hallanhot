@@ -150,6 +150,8 @@ object Icons {
     fun filled(name: String) = data[name]?.startsWith("F:") == true
 
     class IconView(c: Context, var iconName: String, var tint: Int = Color.WHITE) : View(c) {
+        constructor(view: View, iconName: String, tint: Int = Color.WHITE) : this(view.context, iconName, tint)
+
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND; strokeWidth = 2f
         }

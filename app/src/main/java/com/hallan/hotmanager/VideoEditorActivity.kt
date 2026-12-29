@@ -158,6 +158,8 @@ class VideoTrimBar(c: Context) : View(c) {
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class VideoEditorActivity : BaseActivity() {
+    private val context get() = this
+
 
     data class SubtitleCue(
         var startMs: Long,
@@ -1026,7 +1028,7 @@ class VideoEditorActivity : BaseActivity() {
                 val fxRow = LinearLayout(this)
                 MOTION_FX.forEachIndexed { idx, (name, ic, col) ->
                     val on = motionFxIdx == idx
-                    val safeIc = if (Icons.paths.containsKey(ic)) ic else "fx"
+                    val safeIc = if (Icons.data.containsKey(ic)) ic else "fx"
                     val card = LinearLayout(this).apply {
                         gravity = Gravity.CENTER_VERTICAL
                         background = U.round(context, if (on) col else t.bg, 10)
@@ -1083,7 +1085,7 @@ class VideoEditorActivity : BaseActivity() {
                 val rail = LinearLayout(this)
                 list.forEach { a ->
                     val on = a.key == activeAdjKey
-                    val safeIc = if (Icons.paths.containsKey(a.icon)) a.icon else "sliders"
+                    val safeIc = if (Icons.data.containsKey(a.icon)) a.icon else "sliders"
                     rail.addView(LinearLayout(this).apply {
                         orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
                         background = U.round(context, if (on) t.accent else t.bg, 10)

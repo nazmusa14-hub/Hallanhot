@@ -39,6 +39,8 @@ import kotlin.math.sin
  * in the background while displaying real smoothly-interpolated 0%–100% progress.
  */
 class SplashActivity : Activity() {
+    private val context get() = this
+
     private val ui = Handler(Looper.getMainLooper())
     private lateinit var pctText: TextView
     private lateinit var statusText: TextView
@@ -221,9 +223,8 @@ class SplashActivity : Activity() {
         Thread {
             val root = Environment.getExternalStorageDirectory().path
             runCatching {
-                Scan.preloadAll(root) { pct, msg ->
-                    ui.post { setProgress(pct, msg) }
-                }
+                ui.post { setProgress(65, "Indexing files…") }
+                Scan.loadStats(root)
             }
             ui.post {
                 setProgress(100, "Ready")

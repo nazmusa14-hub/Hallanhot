@@ -2,6 +2,7 @@ package com.hallan.hotmanager
 
 import android.content.Context
 import android.provider.Settings
+import android.view.View
 
 /**
  * Configuration store and pure geometry helpers for the floating Assistance button,
@@ -85,6 +86,7 @@ object AssistivePrefs {
     fun setSizeDp(c: Context, dp: Int) { p(c).edit().putInt("size_dp", clampSizeDp(dp)).apply() }
 
     fun opacityPct(c: Context): Int = p(c).getInt("opacity_pct", 88).coerceIn(35, 100)
+    fun opacityPct(view: View): Int = opacityPct(view.context)
     fun setOpacityPct(c: Context, pct: Int) { p(c).edit().putInt("opacity_pct", pct.coerceIn(35, 100)).apply() }
 
     fun autoDim(c: Context): Boolean = p(c).getBoolean("auto_dim", true)
