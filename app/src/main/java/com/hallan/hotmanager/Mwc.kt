@@ -76,7 +76,7 @@ object Mwc {
 
     val xfers = CopyOnWriteArrayList<Xfer>()
     val radarPeers = CopyOnWriteArrayList<RadarPeer>()
-    @Volatile var peer: Peer? = null
+    @JvmField @Volatile var peer: Peer? = null
     @Volatile var qr: String? = null
     @Volatile var hotspotName: String? = null
     @Volatile var hotspotPass: String? = null
