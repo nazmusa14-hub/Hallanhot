@@ -780,7 +780,7 @@ object LocationSceneRenderer {
                 drawBokehField(cv, fw, fh, rnd, 44, intArrayOf(0xFFF8BBD0.toInt(), 0xFFF48FB1.toInt(), 0xFFFFFFFF.toInt(), 0xFFFFE0B2.toInt()), 0.08f, 0.72f)
             }
             22 -> { // NYC Sunset
-                drawSunBloom(cv, fw * 0.58f, fh * 0.44f, max(fw, fh) * 0.62f, 0x88FFB74D)
+                drawSunBloom(cv, fw * 0.58f, fh * 0.44f, max(fw, fh) * 0.62f, 0x88FFB74D.toInt())
                 drawDepthSilhouetteLayer(cv, fw, fh, 0.68f, rnd, 0x992D1E2F.toInt(), true)
                 drawBokehField(cv, fw, fh, rnd, 26, intArrayOf(0xFFFFCA28.toInt(), 0xFFFF8A65.toInt(), 0xFF90CAF9.toInt()), 0.48f, 0.80f)
             }

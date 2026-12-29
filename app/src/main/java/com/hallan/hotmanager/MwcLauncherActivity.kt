@@ -867,7 +867,7 @@ class MwcLauncherActivity : Activity() {
                     orientation = LinearLayout.VERTICAL
                     setPadding(U.dp(context, 8), U.dp(context, 12), U.dp(context, 8), U.dp(context, 8))
                 }
-                val miniTop = LinearLayout(this)
+                val miniTop = LinearLayout(this@MwcLauncherActivity)
                 miniTop.addView(FrameLayout(context).apply { background = GlassUi.card(context, 0x55, 0x77, 8f) }, LinearLayout.LayoutParams(0, U.dp(context, 42), 1f).apply { rightMargin = U.dp(context, 4) })
                 miniTop.addView(FrameLayout(context).apply { background = GlassUi.card(context, 0x55, 0x77, 8f) }, LinearLayout.LayoutParams(0, U.dp(context, 42), 1f))
                 hCol.addView(miniTop, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = U.dp(context, 8) })
