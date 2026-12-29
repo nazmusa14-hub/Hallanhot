@@ -28,7 +28,7 @@ class CropView(c: Context) : View(c) {
     var bmp: Bitmap? = null
         set(v) { field = v; layoutImage(); invalidate() }
     /** Width / height the frame is locked to, or 0 for free. */
-    private var cropRatio = 0f
+    @JvmField var ratio = 0f
     var onBoxChange: ((Int, Int) -> Unit)? = null
 
     private val img = RectF()
@@ -48,7 +48,7 @@ class CropView(c: Context) : View(c) {
         if (img.isEmpty) return
         val w = img.width(); val h = img.height()
         box.set(img.left + w * 0.06f, img.top + h * 0.06f, img.right - w * 0.06f, img.bottom - h * 0.06f)
-        if (cropRatio > 0f) setRatio(cropRatio) else notifyDims()
+        if (ratio > 0f) setRatio(ratio) else notifyDims()
         invalidate()
     }
 
@@ -62,11 +62,11 @@ class CropView(c: Context) : View(c) {
         box.set(img.left + w * 0.06f, img.top + h * 0.06f, img.right - w * 0.06f, img.bottom - h * 0.06f)
         val effMin = minOf(minSide, w * 0.5f, h * 0.5f)
         if (box.width() < effMin || box.height() < effMin) box.set(img)
-        if (cropRatio > 0f) setRatio(cropRatio) else notifyDims()
+        if (ratio > 0f) setRatio(ratio) else notifyDims()
     }
 
     fun setRatio(r: Float) {
-        cropRatio = r
+        ratio = r
         if (r > 0f && !img.isEmpty && img.width() > 0f && img.height() > 0f) {
             val cx = box.centerX(); val cy = box.centerY()
             var w = maxOf(box.width(), minOf(minSide, img.width()))
